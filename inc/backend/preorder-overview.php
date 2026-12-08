@@ -327,16 +327,7 @@ class YoOhw_Pre_Orders_WC_Overview {
 		$aggregates = [];
 		$page       = 1;
 		do {
-			$query = wc_get_orders(
-				[
-					'limit'      => 250,
-					'page'       => $page,
-					'paginate'   => true,
-					'return'     => 'objects',
-					'status'     => apply_filters( 'yoohw_pre_orders_wc_open_order_statuses', [ 'pending', 'processing', 'on-hold' ] ),
-					'meta_query' => [ [ 'key' => '_pre_order_items', 'compare' => 'EXISTS' ] ],
-				]
-			);
+			$query     = YoOhw_Pre_Orders_WC_Compatibility::get_open_preorder_orders( $page, 'objects' );
 			$orders    = is_object( $query ) && isset( $query->orders ) ? (array) $query->orders : (array) $query;
 			$max_pages = is_object( $query ) && isset( $query->max_num_pages ) ? absint( $query->max_num_pages ) : 0;
 			foreach ( $orders as $order ) {
@@ -434,16 +425,7 @@ class YoOhw_Pre_Orders_WC_Overview {
 		$orders = [];
 		$page   = 1;
 		do {
-			$query = wc_get_orders(
-				[
-					'limit'      => 250,
-					'page'       => $page,
-					'paginate'   => true,
-					'return'     => 'objects',
-					'status'     => apply_filters( 'yoohw_pre_orders_wc_open_order_statuses', [ 'pending', 'processing', 'on-hold' ] ),
-					'meta_query' => [ [ 'key' => '_pre_order_items', 'value' => (string) absint( $product_id ), 'compare' => 'LIKE' ] ],
-				]
-			);
+			$query     = YoOhw_Pre_Orders_WC_Compatibility::get_open_preorder_orders( $page, 'objects', $product_id );
 			$found     = is_object( $query ) && isset( $query->orders ) ? (array) $query->orders : (array) $query;
 			$max_pages = is_object( $query ) && isset( $query->max_num_pages ) ? absint( $query->max_num_pages ) : 0;
 			foreach ( $found as $order ) {

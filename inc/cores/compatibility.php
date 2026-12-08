@@ -167,6 +167,29 @@ class YoOhw_Pre_Orders_WC_Compatibility {
 		add_filter( 'woocommerce_hidden_order_itemmeta', [ $this, 'hide_internal_order_item_meta' ] );
 	}
 
+	public static function get_open_preorder_orders( $page, $return_type, $product_id = 0 ) {
+		// The single-meta arguments work in both the legacy and HPOS order stores.
+		$args = [
+			'limit'        => 250,
+			'page'         => $page,
+			'paginate'     => true,
+			'return'       => $return_type,
+			'orderby'      => 'ID',
+			'order'        => 'ASC',
+			'status'       => apply_filters( 'yoohw_pre_orders_wc_open_order_statuses', [ 'pending', 'processing', 'on-hold' ] ),
+			'meta_key'     => '_pre_order_items', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Restrict the paginated query to tracked orders in both stores.
+			'meta_compare' => 'EXISTS',
+		];
+
+		if ( $product_id ) {
+			// The caller checks the exact ID after reading the legacy or serialized list.
+			$args['meta_value']   = (string) absint( $product_id ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Narrow candidates before matching exact IDs in legacy and serialized lists.
+			$args['meta_compare'] = 'LIKE';
+		}
+
+		return wc_get_orders( $args );
+	}
+
 	public static function activate() {
 		self::maybe_upgrade();
 	}
@@ -187,6 +210,7 @@ class YoOhw_Pre_Orders_WC_Compatibility {
 
 		$last_meta_id = 0;
 		do {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The migration reads a fresh, bounded batch from the legacy metadata.
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
 					'SELECT legacy.meta_id, legacy.post_id, legacy.meta_value FROM %i legacy

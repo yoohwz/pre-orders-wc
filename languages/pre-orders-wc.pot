@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pre-Orders for WooCommerce 1.4.0\n"
+"Project-Id-Version: Pre-Orders for WooCommerce 1.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pre-orders-wc\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-18T14:12:45+00:00\n"
+"POT-Creation-Date: 2026-12-08T05:18:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: pre-orders-wc\n"
@@ -34,40 +34,125 @@ msgstr ""
 msgid "https://yoohw.com"
 msgstr ""
 
-#: inc/backend/actions/auto-update-to-instock.php:133
+#: inc/backend/actions/auto-update-to-instock.php:102
+#: inc/backend/actions/auto-update-to-instock.php:128
+msgid "This preorder can no longer be confirmed. Check the completion mode and product status."
+msgstr ""
+
+#: inc/backend/actions/auto-update-to-instock.php:110
+msgid "Another preorder is being completed. Please try again shortly."
+msgstr ""
+
+#: inc/backend/actions/auto-update-to-instock.php:168
+msgid "WooCommerce stock rules prevent confirming this preorder as in stock."
+msgstr ""
+
+#: inc/backend/actions/auto-update-to-instock.php:177
+msgid "The preorder could not be completed because its notification retry could not be scheduled."
+msgstr ""
+
+#: inc/backend/actions/auto-update-to-instock.php:184
+msgid "WooCommerce did not mark this product as in stock."
+msgstr ""
+
+#: inc/backend/actions/auto-update-to-instock.php:268
 msgid "Unknown product"
 msgstr ""
 
 #. translators: %s: product name.
-#: inc/backend/actions/auto-update-to-instock.php:137
+#: inc/backend/actions/auto-update-to-instock.php:271
 msgid "Pre-order item \"%s\" is now in stock, and the customer has been notified."
 msgstr ""
 
-#: inc/backend/edit-order.php:19
-msgid "Pre-order"
+#. translators: %s: product name.
+#: inc/backend/actions/auto-update-to-instock.php:274
+msgid "Pre-order item \"%s\" is now in stock. The customer notification could not be sent."
 msgstr ""
 
-#. translators: %s: the available date of the pre-order product.
-#: inc/backend/edit-order.php:23
-#: inc/frontend/cart.php:63
-msgid "Available on %s"
+#. translators: %s: product name.
+#: inc/backend/actions/auto-update-to-instock.php:277
+msgid "Pre-order item \"%s\" is now in stock."
 msgstr ""
 
-#: inc/backend/preorder-limits.php:26
-#: inc/backend/preorder-limits.php:51
+#: inc/backend/edit-order.php:33
+msgid "Stock status changed"
+msgstr ""
+
+#: inc/backend/edit-order.php:39
+msgid "Expected date removed"
+msgstr ""
+
+#: inc/backend/edit-order.php:41
+msgid "Expected date added"
+msgstr ""
+
+#: inc/backend/edit-order.php:43
+msgid "Expected date postponed"
+msgstr ""
+
+#: inc/backend/edit-order.php:45
+msgid "Expected date moved earlier"
+msgstr ""
+
+#: inc/backend/edit-order.php:52
+msgid "At checkout"
+msgstr ""
+
+#: inc/backend/edit-order.php:57
+msgid "Current product"
+msgstr ""
+
+#: inc/backend/edit-order.php:62
+msgid "Product unavailable"
+msgstr ""
+
+#: inc/backend/edit-order.php:74
+msgid "Status not recorded"
+msgstr ""
+
+#: inc/backend/edit-order.php:82
+msgid "Expected date not recorded"
+msgstr ""
+
+#: inc/backend/edit-order.php:85
+msgid "No expected date"
+msgstr ""
+
+#: inc/backend/edit-order.php:88
+msgid "Expected date unavailable"
+msgstr ""
+
+#: inc/backend/orders.php:30
+msgid "All orders"
+msgstr ""
+
+#: inc/backend/orders.php:31
+msgid "Orders with preorder items"
+msgstr ""
+
+#: inc/backend/orders.php:32
+msgid "Orders without preorder items"
+msgstr ""
+
+#: inc/backend/orders.php:37
+msgid "Filter by preorder status"
+msgstr ""
+
+#: inc/backend/preorder-limits.php:30
+#: inc/backend/preorder-limits.php:61
 msgid "Preorder limit"
 msgstr ""
 
-#: inc/backend/preorder-limits.php:27
+#: inc/backend/preorder-limits.php:31
 msgid "Limit how many units of this preorder product a customer can place in one order. Enter 0 for no limit."
 msgstr ""
 
-#: inc/backend/preorder-limits.php:52
+#: inc/backend/preorder-limits.php:62
 msgid "Leave blank to inherit the parent product limit. Enter 0 for no limit."
 msgstr ""
 
 #. translators: %d: maximum preorder quantity per order.
-#: inc/backend/preorder-limits.php:113
+#: inc/backend/preorder-limits.php:192
 msgid "You can add a maximum of %d unit(s) of this preorder product to one order."
 msgstr ""
 
@@ -76,8 +161,8 @@ msgid "Product"
 msgstr ""
 
 #: inc/backend/preorder-overview.php:24
-#: inc/backend/product-stock-status.php:79
-#: inc/backend/product-stock-status.php:122
+#: inc/backend/product-stock-status.php:129
+#: inc/backend/product-stock-status.php:160
 msgid "Available date"
 msgstr ""
 
@@ -86,12 +171,12 @@ msgid "Schedule status"
 msgstr ""
 
 #: inc/backend/preorder-overview.php:26
-#: inc/backend/preorder-overview.php:188
+#: inc/backend/preorder-overview.php:197
 msgid "Open orders"
 msgstr ""
 
 #: inc/backend/preorder-overview.php:27
-#: inc/backend/preorder-overview.php:189
+#: inc/backend/preorder-overview.php:198
 msgid "Preorder units"
 msgstr ""
 
@@ -131,178 +216,194 @@ msgid "Edit product"
 msgstr ""
 
 #: inc/backend/preorder-overview.php:116
+msgid "Confirm available"
+msgstr ""
+
+#: inc/backend/preorder-overview.php:124
 msgid "Notify customers"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:138
-#: inc/backend/preorder-overview.php:183
+#: inc/backend/preorder-overview.php:147
+#: inc/backend/preorder-overview.php:192
 msgid "Preorder overview"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:139
+#: inc/backend/preorder-overview.php:148
 #: inc/backend/settings.php:21
 #: inc/backend/settings.php:26
-#: pre-orders-wc.php:63
+#: pre-orders-wc.php:59
 msgid "Pre-orders"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:153
+#: inc/backend/preorder-overview.php:162
 msgid "Preorders per page"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:170
+#: inc/backend/preorder-overview.php:179
 msgid "You do not have permission to view preorder operations."
 msgstr ""
 
-#: inc/backend/preorder-overview.php:184
+#: inc/backend/preorder-overview.php:193
 msgid "Track active preorder products, open preorder demand, upcoming availability, and customer date updates."
 msgstr ""
 
-#: inc/backend/preorder-overview.php:187
+#: inc/backend/preorder-overview.php:196
 msgid "Active products"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:190
-#: inc/backend/preorder-overview.php:534
+#: inc/backend/preorder-overview.php:199
+#: inc/backend/preorder-overview.php:545
 msgid "Due in 7 days"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:191
-#: inc/backend/preorder-overview.php:509
-#: inc/backend/preorder-overview.php:535
+#: inc/backend/preorder-overview.php:200
+#: inc/backend/preorder-overview.php:520
+#: inc/backend/preorder-overview.php:546
 msgid "Overdue"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:192
+#: inc/backend/preorder-overview.php:201
 msgid "Customers to notify"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:197
+#: inc/backend/preorder-overview.php:206
 msgid "View"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:203
+#: inc/backend/preorder-overview.php:212
 msgid "Search preorders"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:204
+#: inc/backend/preorder-overview.php:213
 msgid "Search product or SKU"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:205
+#: inc/backend/preorder-overview.php:214
 msgid "Filter"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:209
+#: inc/backend/preorder-overview.php:218
 msgid "Need purchasing and inventory workflows?"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:210
+#: inc/backend/preorder-overview.php:219
 msgid "Stock Manager adds restock batches, receiving, inventory movements, suppliers, purchase orders, allocation, and multi-location stock."
 msgstr ""
 
-#: inc/backend/preorder-overview.php:211
-#: inc/backend/settings.php:127
+#: inc/backend/preorder-overview.php:220
+#: inc/backend/settings.php:152
 #: inc/backend/upsell-events.php:144
 msgid "Explore Stock Manager"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:219
+#: inc/backend/preorder-overview.php:228
 msgid "You do not have permission to notify preorder customers."
 msgstr ""
 
-#: inc/backend/preorder-overview.php:275
-#: inc/backend/preorder-overview.php:537
+#: inc/backend/preorder-overview.php:244
+msgid "You do not have permission to confirm preorders."
+msgstr ""
+
+#: inc/backend/preorder-overview.php:250
+msgid "You do not have permission to edit this product."
+msgstr ""
+
+#: inc/backend/preorder-overview.php:301
+#: inc/backend/preorder-overview.php:548
 msgid "No date set"
 msgstr ""
 
 #. translators: 1: product name, 2: previous date, 3: new date.
-#: inc/backend/preorder-overview.php:392
+#: inc/backend/preorder-overview.php:412
 msgid "Preorder availability update sent for “%1$s”. Previous date: %2$s. New date: %3$s."
 msgstr ""
 
 #. translators: %s: order number.
-#: inc/backend/preorder-overview.php:438
+#: inc/backend/preorder-overview.php:449
 msgid "Preorder availability update for order %s"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:443
+#: inc/backend/preorder-overview.php:454
 msgid "The expected availability date for one of your preorder items has changed."
 msgstr ""
 
-#: inc/backend/preorder-overview.php:444
+#: inc/backend/preorder-overview.php:455
 msgid "Item:"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:446
+#: inc/backend/preorder-overview.php:457
 msgid "Previous date:"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:448
+#: inc/backend/preorder-overview.php:459
 msgid "New expected date:"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:451
+#: inc/backend/preorder-overview.php:462
 msgid "View your order"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:455
+#: inc/backend/preorder-overview.php:466
 msgid "Preorder availability updated"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:510
+#: inc/backend/preorder-overview.php:521
 msgid "Due soon"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:511
+#: inc/backend/preorder-overview.php:522
 msgid "Scheduled"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:512
+#: inc/backend/preorder-overview.php:523
 msgid "No date"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:520
+#: inc/backend/preorder-overview.php:531
 msgid "No availability date configured"
 msgstr ""
 
 #. translators: %s: human-readable amount of time.
-#: inc/backend/preorder-overview.php:524
+#: inc/backend/preorder-overview.php:535
 msgid "Overdue by %s"
 msgstr ""
 
 #. translators: %s: human-readable amount of time.
-#: inc/backend/preorder-overview.php:528
+#: inc/backend/preorder-overview.php:539
 msgid "Due in %s"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:533
+#: inc/backend/preorder-overview.php:544
 msgid "All active preorders"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:536
+#: inc/backend/preorder-overview.php:547
 msgid "Scheduled later"
 msgstr ""
 
-#: inc/backend/preorder-overview.php:553
+#: inc/backend/preorder-overview.php:564
 msgid "The preorder product could not be found."
 msgstr ""
 
+#: inc/backend/preorder-overview.php:568
+msgid "The preorder product was marked in stock."
+msgstr ""
+
 #. translators: 1: emails sent, 2: emails skipped.
-#: inc/backend/preorder-overview.php:559
+#: inc/backend/preorder-overview.php:574
 msgid "%1$d customer update(s) sent; %2$d skipped."
 msgstr ""
 
-#: inc/backend/product-stock-status.php:40
+#: inc/backend/product-stock-status.php:44
 #: inc/frontend/cart.php:69
 msgid "On preorder"
 msgstr ""
 
-#: inc/backend/product-stock-status.php:84
+#: inc/backend/product-stock-status.php:134
 msgid "The date and time when the product will be available for Pre-order."
 msgstr ""
 
-#: inc/backend/product-stock-status.php:127
+#: inc/backend/product-stock-status.php:165
 msgid "The date and time when this variation will be available for Pre-order."
 msgstr ""
 
@@ -310,86 +411,110 @@ msgstr ""
 msgid "Stock"
 msgstr ""
 
-#: inc/backend/settings.php:44
+#: inc/backend/settings.php:49
 msgid "Order Splitter"
 msgstr ""
 
-#: inc/backend/settings.php:54
+#: inc/backend/settings.php:59
 msgid "Preorder experience"
 msgstr ""
 
-#: inc/backend/settings.php:59
+#: inc/backend/settings.php:64
 msgid "Button text"
 msgstr ""
 
-#: inc/backend/settings.php:61
+#: inc/backend/settings.php:66
 msgid "Replace the default 'Add to Cart' button for the pre-order product."
 msgstr ""
 
-#: inc/backend/settings.php:63
+#: inc/backend/settings.php:68
 #: inc/frontend/product-list.php:25
 #: inc/frontend/single-product.php:67
 msgid "Pre-order now"
 msgstr ""
 
-#: inc/backend/settings.php:66
-msgid "Administrator reminder"
+#: inc/backend/settings.php:71
+msgid "Preorder completion"
 msgstr ""
 
-#: inc/backend/settings.php:68
-msgid "Email administrators before a preorder product becomes available"
-msgstr ""
-
-#: inc/backend/settings.php:69
-msgid "Uses the product availability date and the reminder lead time below."
-msgstr ""
-
-#: inc/backend/settings.php:74
-msgid "Reminder lead time"
-msgstr ""
-
-#: inc/backend/settings.php:76
-msgid "Set how many days before the available date of the 'pre-order' product to send the email notifications to the administrators."
+#: inc/backend/settings.php:73
+msgid "In manual mode, use Confirm available under Products → Pre-orders. Expected dates and reminders remain available."
 msgstr ""
 
 #: inc/backend/settings.php:77
-msgid "day(s) before available date."
+msgid "Automatically on the expected date"
 msgstr ""
 
-#: inc/backend/settings.php:83
-msgid "Delivery preference"
+#: inc/backend/settings.php:78
+msgid "Confirm availability manually"
+msgstr ""
+
+#: inc/backend/settings.php:82
+msgid "Exclude payment methods for preorders"
 msgstr ""
 
 #: inc/backend/settings.php:85
+msgid "Applies to the entire cart when it contains any preorder item. Leave empty to use the available WooCommerce payment methods."
+msgstr ""
+
+#: inc/backend/settings.php:91
+msgid "Administrator reminder"
+msgstr ""
+
+#: inc/backend/settings.php:93
+msgid "Email administrators before a preorder product becomes available"
+msgstr ""
+
+#: inc/backend/settings.php:94
+msgid "Uses the product availability date and the reminder lead time below."
+msgstr ""
+
+#: inc/backend/settings.php:99
+msgid "Reminder lead time"
+msgstr ""
+
+#: inc/backend/settings.php:101
+msgid "Set how many days before the available date of the 'pre-order' product to send the email notifications to the administrators."
+msgstr ""
+
+#: inc/backend/settings.php:102
+msgid "day(s) before available date."
+msgstr ""
+
+#: inc/backend/settings.php:108
+msgid "Delivery preference"
+msgstr ""
+
+#: inc/backend/settings.php:110
 msgid "Let customers choose how mixed preorder orders should be delivered"
 msgstr ""
 
 #. translators: %s: Order Splitter plugin install link.
-#: inc/backend/settings.php:88
+#: inc/backend/settings.php:113
 msgid "The customer can choose their receiving type on the checkout or order details pages, and administrator will receive the emails if the customers do choosing shipping type. Consider using our %s plugin (free) to split orders if they choose to receive separate orders."
 msgstr ""
 
-#: inc/backend/settings.php:112
+#: inc/backend/settings.php:137
 msgid "Need advanced preorder workflows?"
 msgstr ""
 
-#: inc/backend/settings.php:117
+#: inc/backend/settings.php:142
 msgid "WooCommerce Stock Manager"
 msgstr ""
 
-#: inc/backend/settings.php:118
+#: inc/backend/settings.php:143
 msgid "Move from simple preorder scheduling to complete purchasing, receiving, inventory, and fulfillment workflows."
 msgstr ""
 
-#: inc/backend/settings.php:120
+#: inc/backend/settings.php:145
 msgid "Plan and receive incoming stock with restock batches."
 msgstr ""
 
-#: inc/backend/settings.php:121
+#: inc/backend/settings.php:146
 msgid "Manage suppliers, purchase orders, reorder suggestions, and multiple locations."
 msgstr ""
 
-#: inc/backend/settings.php:122
+#: inc/backend/settings.php:147
 msgid "Allocate incoming inventory and track fulfillment readiness."
 msgstr ""
 
@@ -462,16 +587,16 @@ msgstr ""
 msgid "Never show this again"
 msgstr ""
 
-#: inc/emails/admin-preorder-availability.php:80
+#: inc/emails/admin-preorder-availability.php:48
 msgid "Pre-order product reminder"
 msgstr ""
 
 #. translators: 1: product name, 2: days before availability, 3: product edit link.
-#: inc/emails/admin-preorder-availability.php:84
+#: inc/emails/admin-preorder-availability.php:52
 msgid "Hi there,<br><br>The product \"<strong>%1$s</strong>\" is scheduled to become available in %2$d days.<br><br>You can review the product here:<br><br><a href=\"%3$s\">Go to Edit Product page</a><br><br>Thank you."
 msgstr ""
 
-#: inc/emails/admin-preorder-availability.php:106
+#: inc/emails/admin-preorder-availability.php:74
 msgid "A pre-order product is going to be available soon"
 msgstr ""
 
@@ -512,86 +637,87 @@ msgid "Let us know how you'd like to receive your order by <a href=\"%s\">choosi
 msgstr ""
 
 #. translators: %s: Customer first name
-#: inc/emails/customer-pre-order.php:28
+#: inc/emails/customer-pre-order.php:29
 #: inc/emails/plain/customer-pre-order.php:28
 msgid "Hi %s,"
 msgstr ""
 
-#. translators: %s: Order number
-#: inc/emails/customer-pre-order.php:30
-msgid "Glad to let you know — your pre-order #%s is now available, and it will deliver to you as soon as possible:"
+#. translators: %s: Order number.
+#: inc/emails/customer-pre-order.php:33
+#: inc/emails/plain/customer-pre-order.php:36
+msgid "Now available in order #%s:"
 msgstr ""
 
-#. translators: %s: Order number
-#: inc/emails/plain/customer-pre-order.php:35
-msgid "Glad to let you know, your pre-order #%s is now available, and it will deliver to you as soon as possible:"
-msgstr ""
-
-#: inc/emails/settings-pre-orders.php:14
-msgid "Pre-order arrived"
+#. translators: %s: Order number.
+#: inc/emails/customer-pre-order.php:43
+#: inc/emails/plain/customer-pre-order.php:46
+msgid "Availability has changed for items in order #%s."
 msgstr ""
 
 #: inc/emails/settings-pre-orders.php:15
+msgid "Pre-order arrived"
+msgstr ""
+
+#: inc/emails/settings-pre-orders.php:16
 msgid "This is a pre-order email notification sent to customers when their pre-order becomes available."
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:17
-msgid "Your pre-order is ready"
-msgstr ""
-
-#. translators: %s is the site title
-#: inc/emails/settings-pre-orders.php:20
-#: inc/emails/settings-pre-orders.php:175
-msgid "Your {site_title} pre-order has arrived!"
-msgstr ""
-
-#: inc/emails/settings-pre-orders.php:42
+#: inc/emails/settings-pre-orders.php:41
 msgid "Enable/Disable"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:44
+#: inc/emails/settings-pre-orders.php:43
 msgid "Enable this email notification"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:48
+#: inc/emails/settings-pre-orders.php:47
 msgid "Subject"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:51
-#: inc/emails/settings-pre-orders.php:59
+#: inc/emails/settings-pre-orders.php:50
+#: inc/emails/settings-pre-orders.php:58
 msgid "Available placeholders: {site_title}, {site_address}, {site_url}, {order_date}, {order_number}"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:56
+#: inc/emails/settings-pre-orders.php:55
 msgid "Email heading"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:64
+#: inc/emails/settings-pre-orders.php:63
 msgid "Additional content"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:66
+#: inc/emails/settings-pre-orders.php:65
 msgid "Text to appear below the main email content. Available placeholders: {site_title}, {site_address}, {site_url}, {order_date}, {order_number}"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:72
+#: inc/emails/settings-pre-orders.php:71
 msgid "Email type"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:74
+#: inc/emails/settings-pre-orders.php:73
 msgid "Choose which format of email to send."
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:182
-msgid "Your pre-order is ready!"
+#: inc/emails/settings-pre-orders.php:184
+msgid "Preorder availability update from {site_title}"
 msgstr ""
 
-#: inc/emails/settings-pre-orders.php:194
+#: inc/emails/settings-pre-orders.php:191
+msgid "Preorder availability update"
+msgstr ""
+
+#: inc/emails/settings-pre-orders.php:203
 msgid "Customer"
 msgstr ""
 
 #: inc/frontend/cart.php:59
 msgid "Preorder"
+msgstr ""
+
+#. translators: %s: the available date of the pre-order product.
+#: inc/frontend/cart.php:63
+msgid "Available on %s"
 msgstr ""
 
 #: inc/frontend/customer-actions-blocks.php:21
@@ -609,19 +735,19 @@ msgstr ""
 msgid "Got it! We’ll ship items separately when your order is placed."
 msgstr ""
 
-#: inc/frontend/customer-actions-blocks.php:88
+#: inc/frontend/customer-actions-blocks.php:83
 msgid "Customer preorder delivery preference."
 msgstr ""
 
-#: inc/frontend/customer-actions-blocks.php:184
+#: inc/frontend/customer-actions-blocks.php:179
 msgid "Your cart contains preorder and currently available items. How would you like to receive them?"
 msgstr ""
 
-#: inc/frontend/customer-actions-blocks.php:186
+#: inc/frontend/customer-actions-blocks.php:181
 msgid "Receive all items at once"
 msgstr ""
 
-#: inc/frontend/customer-actions-blocks.php:187
+#: inc/frontend/customer-actions-blocks.php:182
 msgid "Receive available items separately"
 msgstr ""
 
@@ -729,6 +855,10 @@ msgstr ""
 msgid "Available on "
 msgstr ""
 
+#: inc/frontend/payment-methods.php:32
+msgid "No payment methods are available for this preorder cart. Please contact the store or remove the preorder items to continue."
+msgstr ""
+
 #. translators: %s: the available date of the pre-order product
 #: inc/frontend/product-list.php:43
 msgid "This item will be available on <strong>%s</strong>."
@@ -766,10 +896,10 @@ msgstr ""
 msgid "No stock status found"
 msgstr ""
 
-#: pre-orders-wc.php:64
+#: pre-orders-wc.php:60
 msgid "Settings"
 msgstr ""
 
-#: pre-orders-wc.php:84
+#: pre-orders-wc.php:80
 msgid "Pre-Orders for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""
