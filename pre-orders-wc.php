@@ -3,7 +3,7 @@
  * Plugin Name: Pre-Orders for WooCommerce
  * Plugin URI: https://wordpress.org/plugins/pre-orders-wc/
  * Description: Add pre-order stock status, availability dates, and customer delivery preferences to WooCommerce products.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: YoOhw.com
  * Author URI: https://yoohw.com
  * Requires at least: 6.5
@@ -27,6 +27,7 @@ if (!defined('YOOHW_PRE_ORDERS_WC_PREMIUM_URL')) {
 }
 
 class YoOhw_Pre_Orders_WC {
+	const RECONCILE_HOOK = 'yoohw_pre_orders_reconcile_auto_schedule';
 
 	public function __construct() {
 		$wcpo_plugin_data = get_file_data(__FILE__, ['Version' => 'Version'], false);
@@ -38,7 +39,6 @@ class YoOhw_Pre_Orders_WC {
 		add_filter('plugin_action_links_' . plugin_basename(__FILE__), [$this, 'add_action_links']);
 
 		add_action('plugins_loaded', [$this, 'init'], 20);
-		add_action('init', [$this, 'load_textdomain']);
 		add_action('before_woocommerce_init', [$this, 'declare_woocommerce_compatibility']);
 	}
 
@@ -49,10 +49,6 @@ class YoOhw_Pre_Orders_WC {
 		}
 
 		$this->includes();
-	}
-
-	public function load_textdomain() {
-		load_plugin_textdomain('pre-orders-wc', false, basename(dirname(__FILE__)) . '/languages/');
 	}
 
 	public function has_woocommerce() {
@@ -91,6 +87,11 @@ class YoOhw_Pre_Orders_WC {
 		include_once plugin_dir_path(__FILE__) . 'inc/cores/frontend.php';
 	}
 
+	public static function activate() {
+		YoOhw_Pre_Orders_WC_Compatibility::activate();
+		wp_schedule_single_event(time(), self::RECONCILE_HOOK, array(0, true));
+	}
+
 	public static function deactivate() {
 		$crons = _get_cron_array();
 		if (empty($crons) || !is_array($crons)) {
@@ -100,7 +101,7 @@ class YoOhw_Pre_Orders_WC {
 		$hooks = [
 			'wc_pre_orders_update_stock_status',
 			'wc_pre_orders_email_admin_preorder_availability',
-			'yoohw_pre_orders_reconcile_auto_schedule',
+			self::RECONCILE_HOOK,
 		];
 
 		foreach ($crons as $timestamp => $cron) {
@@ -118,5 +119,5 @@ class YoOhw_Pre_Orders_WC {
 }
 
 new YoOhw_Pre_Orders_WC();
-register_activation_hook(__FILE__, ['YoOhw_Pre_Orders_WC_Compatibility', 'activate']);
+register_activation_hook(__FILE__, ['YoOhw_Pre_Orders_WC', 'activate']);
 register_deactivation_hook(__FILE__, ['YoOhw_Pre_Orders_WC', 'deactivate']);

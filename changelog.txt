@@ -1,5 +1,13 @@
 === Pre-Orders for WooCommerce ===
 
+= 1.4.1 (December 8, 2026) =
+* Fix: Restore automatic preorder completion and upcoming administrator reminders when the plugin is reactivated.
+* Fix: List only the items that just became available in customer emails for orders with multiple preorders.
+* Fix: Filter open preorder orders in both HPOS and legacy WooCommerce order storage.
+* Security: Verify WooCommerce nonces when saving preorder quantity limits for products and variations.
+* Remove: Retire the legacy external email subscription integration.
+* Improve: Refresh the readme and add the WooCommerce Stock Manager upgrade information.
+
 = 1.4.0 (November 19, 2026) =
 * New: Filter WooCommerce Orders by historical preorder status in HPOS and legacy storage, including mixed orders.
 * New: Compare checkout stock status and expected dates with current product information on the order screen.

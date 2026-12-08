@@ -6,12 +6,12 @@ if (!defined('ABSPATH')) {
 
 class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 	const MODE_OPTION = 'yoohw_pre_orders_completion_mode';
-	const RECONCILE_HOOK = 'yoohw_pre_orders_reconcile_auto_schedule';
+	const RECONCILE_HOOK = YoOhw_Pre_Orders_WC::RECONCILE_HOOK;
 
 	public function __construct() {
 		add_action('wc_pre_orders_update_stock_status', array($this, 'update_pre_order_stock_status'), 10, 2);
 		add_action('update_option_' . self::MODE_OPTION, array(__CLASS__, 'completion_mode_changed'), 10, 2);
-		add_action(self::RECONCILE_HOOK, array(__CLASS__, 'reconcile_schedules'));
+		add_action(self::RECONCILE_HOOK, array(__CLASS__, 'reconcile_schedules'), 10, 2);
 	}
 
 	public static function is_manual() {
@@ -24,8 +24,8 @@ class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 		}
 	}
 
-	public static function reconcile_schedules($after_id) {
-		if (self::is_manual()) {
+	public static function reconcile_schedules($after_id, $restore_reminders = false) {
+		if (!$restore_reminders && self::is_manual()) {
 			return;
 		}
 
@@ -41,10 +41,14 @@ class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 		));
 
 		foreach ($product_ids as $product_id) {
+			if ($restore_reminders) {
+				YoOhw_Pre_Orders_WC_Email_Available_Product_Admin::schedule_event_for_available_product_admin((int) $product_id);
+			}
 			self::schedule_event_for_product((int) $product_id);
 		}
 		if (100 === count($product_ids)) {
-			wp_schedule_single_event(time() + MINUTE_IN_SECONDS, self::RECONCILE_HOOK, array((int) end($product_ids)));
+			$args = $restore_reminders ? array((int) end($product_ids), true) : array((int) end($product_ids));
+			wp_schedule_single_event(time() + MINUTE_IN_SECONDS, self::RECONCILE_HOOK, $args);
 		}
 	}
 
@@ -211,22 +215,7 @@ class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 		$order_ids = array();
 		$page = 1;
 		do {
-			$query = wc_get_orders(
-				array(
-					'limit'      => 250,
-					'page'       => $page,
-					'paginate'   => true,
-					'return'     => 'ids',
-					'status'     => apply_filters('yoohw_pre_orders_wc_open_order_statuses', array('pending', 'processing', 'on-hold')),
-					'meta_query' => array(
-						array(
-							'key'     => '_pre_order_items',
-							'value'   => (string) absint($product_id),
-							'compare' => 'LIKE',
-						),
-					),
-				)
-			);
+			$query = YoOhw_Pre_Orders_WC_Compatibility::get_open_preorder_orders($page, 'ids', $product_id);
 			$found_ids = is_object($query) && isset($query->orders) ? (array) $query->orders : (array) $query;
 			$max_pages = is_object($query) && isset($query->max_num_pages) ? absint($query->max_num_pages) : 0;
 			$order_ids = array_merge($order_ids, array_map('absint', $found_ids));
@@ -242,10 +231,10 @@ class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 			if (!in_array(absint($product_id), $tracked_ids, true)) {
 				continue;
 			}
-			$has_product = false;
+			$available_items = array();
 			foreach ($order->get_items() as $item) {
 				if ((int) $item->get_product_id() === (int) $product_id || (int) $item->get_variation_id() === (int) $product_id) {
-					$has_product = true;
+					$available_items[] = $item;
 					$item_product_id = $item->get_variation_id() ?: $item->get_product_id();
 					if ((int) $item_product_id === (int) $product_id && !$item->meta_exists('_wcess_stock_status')) {
 						$item->add_meta_data('_wcess_stock_status', 'onpreorder', true);
@@ -254,7 +243,7 @@ class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 				}
 			}
 
-			$sent = $has_product ? self::send_pre_order_email($order->get_id()) : null;
+			$sent = $available_items ? self::send_pre_order_email($order->get_id(), $available_items) : null;
 			if (false === $sent) {
 				$retry = true;
 			} else {
@@ -262,7 +251,7 @@ class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 				$order->read_meta_data(true);
 				$tracked_ids = yoohw_pre_orders_wc_get_tracked_product_ids($order);
 				// Older checkouts stored only the tracked IDs.
-				if ($has_product) {
+				if ($available_items) {
 					$order->update_meta_data('_pre_order_marked', '1');
 				}
 				$updated_ids = array_values(array_diff($tracked_ids, array(absint($product_id))));
@@ -274,7 +263,7 @@ class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 				$order->save();
 			}
 
-			if ($has_product) {
+			if ($available_items) {
 				$product = wc_get_product($product_id);
 				$product_name = $product ? $product->get_name() : __('Unknown product', 'pre-orders-wc');
 
@@ -297,15 +286,16 @@ class YoOhw_Pre_Orders_WC_Auto_Update_To_In_Stock {
 	 * Send the pre-order email notification.
 	 *
 	 * @param int $order_id The order ID.
+	 * @param WC_Order_Item_Product[] $available_items The order items that became available.
 	 * @return bool|null True on success, false on failure, null when skipped.
 	 */
-	private static function send_pre_order_email($order_id) {
+	private static function send_pre_order_email($order_id, array $available_items) {
 		if (class_exists('WC_Emails')) {
 			$emails = WC()->mailer()->get_emails();
 	
 			if (isset($emails['YoOhw_Pre_Orders_WC_Pre_Order_Email'])) {
 				// Trigger the email
-				return $emails['YoOhw_Pre_Orders_WC_Pre_Order_Email']->trigger($order_id);
+				return $emails['YoOhw_Pre_Orders_WC_Pre_Order_Email']->trigger($order_id, $available_items);
 			}
 		}
 		return null;

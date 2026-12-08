@@ -39,7 +39,13 @@ class YoOhw_Pre_Orders_WC_Preorder_Limits {
 	}
 
 	public function save_product_field( $product ) {
-		if ( ! $product instanceof WC_Product || ! current_user_can( 'edit_post', $product->get_id() ) || ! isset( $_POST['_max_purchase_qty'] ) ) {
+		if (
+			! $product instanceof WC_Product ||
+			! current_user_can( 'edit_post', $product->get_id() ) ||
+			! isset( $_POST['woocommerce_meta_nonce'] ) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ), 'woocommerce_save_data' ) ||
+			! isset( $_POST['_max_purchase_qty'] )
+		) {
 			return;
 		}
 
@@ -66,7 +72,17 @@ class YoOhw_Pre_Orders_WC_Preorder_Limits {
 	public function save_variation_field( $variation_id, $loop ) {
 		unset( $loop );
 		$key = 'variation_max_purchase_qty_' . absint( $variation_id );
-		if ( ! current_user_can( 'edit_post', $variation_id ) || ! isset( $_POST[ $key ] ) ) {
+		if ( ! current_user_can( 'edit_post', $variation_id ) ) {
+			return;
+		}
+
+		$valid_nonce = isset( $_POST['woocommerce_meta_nonce'] ) &&
+			wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ), 'woocommerce_save_data' );
+		if ( ! $valid_nonce && wp_doing_ajax() ) {
+			$valid_nonce = isset( $_POST['security'] ) &&
+				wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['security'] ) ), 'save-variations' );
+		}
+		if ( ! $valid_nonce || ! isset( $_POST[ $key ] ) ) {
 			return;
 		}
 

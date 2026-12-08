@@ -30,33 +30,37 @@ printf(
 );
 echo "\n\n";
 
-printf(
-	/* translators: %s: Order number */
-	esc_html__( 'Glad to let you know, your pre-order #%s is now available, and it will deliver to you as soon as possible:', 'pre-orders-wc' ),
-	esc_html( $order->get_order_number() )
-);
-echo "\n\n";
-
-/*
- * @hooked WC_Emails::order_details() Shows the order details table.
- * @hooked WC_Structured_Data::generate_order_data() Generates structured data.
- * @hooked WC_Structured_Data::output_structured_data() Outputs structured data.
- * @since 2.5.0
- */
-do_action( 'woocommerce_email_order_details', $order, $sent_to_admin, $plain_text, $email );
+if ( ! empty( $available_items ) ) {
+	printf(
+		/* translators: %s: Order number. */
+		esc_html__( 'Now available in order #%s:', 'pre-orders-wc' ),
+		esc_html( $order->get_order_number() )
+	);
+	echo "\n";
+	foreach ( $available_items as $yoohw_pre_orders_item ) {
+		echo '- ' . esc_html( wp_strip_all_tags( $yoohw_pre_orders_item->get_name() ) ) . "\n";
+	}
+} else {
+	printf(
+		/* translators: %s: Order number. */
+		esc_html__( 'Availability has changed for items in order #%s.', 'pre-orders-wc' ),
+		esc_html( $order->get_order_number() )
+	);
+	echo "\n";
+}
 echo "\n";
 
 /*
  * @hooked WC_Emails::order_meta() Shows order meta data.
  */
-do_action( 'woocommerce_email_order_meta', $order, $sent_to_admin, $plain_text, $email );
+do_action( 'woocommerce_email_order_meta', $order, $sent_to_admin, $plain_text, $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Dispatch a WooCommerce email template hook.
 echo "\n";
 
 /*
  * @hooked WC_Emails::customer_details() Shows customer details
  * @hooked WC_Emails::email_address() Shows email address
  */
-do_action( 'woocommerce_email_customer_details', $order, $sent_to_admin, $plain_text, $email );
+do_action( 'woocommerce_email_customer_details', $order, $sent_to_admin, $plain_text, $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Dispatch a WooCommerce email template hook.
 echo "\n";
 
 /**
@@ -70,4 +74,4 @@ if ( $additional_content ) {
 /*
  * @hooked WC_Emails::email_footer() Output the email footer
  */
-do_action( 'woocommerce_email_footer', $email );
+do_action( 'woocommerce_email_footer', $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Dispatch a WooCommerce email template hook.

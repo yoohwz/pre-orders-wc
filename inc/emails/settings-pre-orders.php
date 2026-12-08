@@ -5,6 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 class YoOhw_Pre_Orders_WC_Pre_Order_Email extends WC_Email {
+    private $available_items = array();
 
     /**
      * Constructor.
@@ -14,10 +15,8 @@ class YoOhw_Pre_Orders_WC_Pre_Order_Email extends WC_Email {
         $this->title          = __( 'Pre-order arrived', 'pre-orders-wc' );
         $this->description    = __( 'This is a pre-order email notification sent to customers when their pre-order becomes available.', 'pre-orders-wc' );
 
-        $this->heading        = __( 'Your pre-order is ready', 'pre-orders-wc' );
-
-        // translators: %s is the site title
-        $this->subject        = __( 'Your {site_title} pre-order has arrived!', 'pre-orders-wc' );
+        $this->heading        = $this->get_default_heading();
+        $this->subject        = $this->get_default_subject();
 
         $this->template_base  = plugin_dir_path( __FILE__ ) . '/';
         $this->template_html  = 'customer-pre-order.php';
@@ -82,8 +81,11 @@ class YoOhw_Pre_Orders_WC_Pre_Order_Email extends WC_Email {
 
     /**
      * Trigger the email.
+     *
+     * @param int $order_id The order ID.
+     * @param WC_Order_Item_Product[] $available_items The order items that became available.
      */
-    public function trigger( $order_id ) {
+    public function trigger( $order_id, array $available_items = array() ) {
         $result = null;
         $this->setup_locale();
     
@@ -128,12 +130,16 @@ class YoOhw_Pre_Orders_WC_Pre_Order_Email extends WC_Email {
             return;
         }
     
-        if ( $this->is_enabled() && $this->recipient ) {
-            $result = (bool) $this->send( $this->get_recipient(), $this->get_subject(), $this->get_content(), $this->get_headers(), $this->get_attachments() );
-    
+        $this->available_items = $available_items;
+        try {
+            if ( $this->is_enabled() && $this->recipient ) {
+                $result = (bool) $this->send( $this->get_recipient(), $this->get_subject(), $this->get_content(), $this->get_headers(), $this->get_attachments() );
+            }
+        } finally {
+            $this->available_items = array();
+            $this->restore_locale();
         }
-    
-        $this->restore_locale();
+
         return $result;
     }
     
@@ -144,6 +150,7 @@ class YoOhw_Pre_Orders_WC_Pre_Order_Email extends WC_Email {
         ob_start();
         wc_get_template( $this->template_html, array(
             'order'              => $this->object,
+            'available_items'    => $this->available_items,
             'email_heading'      => $this->get_heading(),
             'additional_content' => $this->get_option( 'additional_content', '' ),
             'sent_to_admin'      => false,
@@ -160,6 +167,7 @@ class YoOhw_Pre_Orders_WC_Pre_Order_Email extends WC_Email {
         ob_start();
         wc_get_template( $this->template_plain, array(
             'order'              => $this->object,
+            'available_items'    => $this->available_items,
             'email_heading'      => $this->get_heading(),
             'additional_content' => $this->get_option( 'additional_content', '' ),
             'sent_to_admin'      => false,
@@ -173,14 +181,14 @@ class YoOhw_Pre_Orders_WC_Pre_Order_Email extends WC_Email {
      * Get default subject.
      */
     public function get_default_subject() {
-        return __( 'Your {site_title} pre-order has arrived!', 'pre-orders-wc' );
+        return __( 'Preorder availability update from {site_title}', 'pre-orders-wc' );
     }
 
     /**
      * Get default heading.
      */
     public function get_default_heading() {
-        return __( 'Your pre-order is ready!', 'pre-orders-wc' );
+        return __( 'Preorder availability update', 'pre-orders-wc' );
     }
 
     /**
